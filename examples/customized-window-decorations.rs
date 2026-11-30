@@ -1,11 +1,11 @@
 use cosmic::iced::{Color, Rectangle, Size};
 use cosmic::widget;
 use cosmic::widget::canvas;
-use cosmic_comp::hooks::{Decorations, Hooks};
-use cosmic_comp::shell::element::stack::{
+use azura_comp::hooks::{Decorations, Hooks};
+use azura_comp::shell::element::stack::{
     DefaultDecorations as DefaultStackDecorations, TAB_HEIGHT,
 };
-use cosmic_comp::shell::element::window::{
+use azura_comp::shell::element::window::{
     DefaultDecorations as DefaultWindowDecorations, SSD_HEIGHT,
 };
 use std::sync::Arc;
@@ -50,14 +50,20 @@ impl<Internal, Message: std::clone::Clone + 'static, Lower: Decorations<Internal
 {
     fn view(&self, window: &Internal) -> cosmic::Element<'_, Message> {
         let orig = self.lower.view(window);
+
+        let icon = widget::container(canvas(Circle {
+            radius: (self.height as f32 / 2.) * 0.8,
+            color: Color::from_rgba(1.0, 0.2, 0.0, 1.0),
+        }))
+        .width(self.height as f32)
+        .into();
+
+        let window_title = widget::container( "peak window title for azura~" ).into();
+
         widget::row([
-            widget::container(canvas(Circle {
-                radius: (self.height as f32 / 2.) * 0.8,
-                color: Color::from_rgba(1.0, 0.0, 0.0, 1.0),
-            }))
-            .width(self.height as f32)
-            .into(),
-            orig,
+            icon,
+            window_title,
+            // orig,
         ])
         .into()
     }
@@ -65,7 +71,7 @@ impl<Internal, Message: std::clone::Clone + 'static, Lower: Decorations<Internal
 
 /// The customized cosmic-comp entrypoint
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    cosmic_comp::run(Hooks {
+    azura_comp::run(Hooks {
         window_decorations: Some(Arc::new(AddIndicator {
             height: SSD_HEIGHT,
             lower: DefaultWindowDecorations,
