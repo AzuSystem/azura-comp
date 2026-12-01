@@ -15,6 +15,7 @@ use std::sync::Arc;
 struct AddIndicator<Lower> {
     lower: Lower,
     height: i32,
+    // close_icon: widget::image::Handle,
 }
 
 /// An iced program drawing a circle, which we'll add to the window decorations
@@ -58,11 +59,26 @@ impl<Internal, Message: std::clone::Clone + 'static, Lower: Decorations<Internal
         .width(self.height as f32)
         .into();
 
-        let window_title = widget::container( "peak window title for azura~" ).into();
+        let window_title = widget::container( "peak window title for azura~" )
+            .center_y(SSD_HEIGHT)
+            // .style(widget::container::text_color(Color::WHITE))
+            .into();
+
+        // let close_icon = widget::image( include_bytes!("../resources/assets/close.png") )
+        let close_icon = widget::image( "../resources/assets/close.png" )
+            .width(32.0)
+            .height(32.0)
+            .into();
+
+        // let controls = widget::row([
+        //     close_icon
+        // ])
 
         widget::row([
             icon,
             window_title,
+            // controls
+            close_icon
             // orig,
         ])
         .into()
